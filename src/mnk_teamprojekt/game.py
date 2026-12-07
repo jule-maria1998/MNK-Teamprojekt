@@ -1,0 +1,27 @@
+import Player
+from Board import *
+
+class Game:
+    def __init__(self, player1: Player, player2: Player, n: int, m: int, k: int):
+        self.player1 = player1
+        self.player2 = player2
+        self.board = Board(n, m, k)
+    
+    def start(self):
+        self.game_loop()
+    
+    def game_loop(self):
+        winner = None
+        while winner == None:
+            self.board.place(self.player1, self.player1.choose_move(self.board))
+            winner = self.board.winner()
+            if winner != None:
+                break
+            self.board.place(self.player2, self.player2.choose_move(self.board))
+            winner = self.board.winner()
+        print("-" * 25)
+        print("Das Spiel ist vorbei!")
+        if winner == 1:
+            print(f"Spieler 1 ({self.player1}) hat gewonnen")
+        else:
+            print(f"Spieler 2 ({self.player2}) hat gewonnen")
