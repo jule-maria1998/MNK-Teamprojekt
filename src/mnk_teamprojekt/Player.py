@@ -44,9 +44,10 @@ class HumanPlayer(Player):
         if  Player.isvalid(move_tuple, board):
             if board.array[move_tuple] == 0:
                 return super().choose_move(move_tuple)
-        else:
-            print("Du Bassi")
-            return self.choose_move(board)
+            else:
+                print("Du Bassi")
+                return self.choose_move(board)
+        return self.choose_move(board)
         
         
 import random
