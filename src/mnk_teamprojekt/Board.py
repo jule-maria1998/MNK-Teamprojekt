@@ -39,5 +39,3 @@ class Board():
     def winner(self):
         pass
 
-b = Board(7, 7, 3)
-print(b.array)

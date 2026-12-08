@@ -4,8 +4,11 @@ from game import *
 
 new = HumanPlayer(2)
 new2 = HumanPlayer(1)
+
 #b = Board(7, 7, 3)
 #new_board = Board(5,5,3)
+# b = Board(7, 7, 3)
+# print(b.array)
 game = Game(new, new2, 5,5,3)
 game.start()
 movem = new.choose_move(b)

@@ -46,7 +46,7 @@ class RandomPlayer(Player):
     
 class SmartPlayer(Player):
     def __init__(self, name, player_number):
-        super().__init__(name, player_number)
+        super().__init__("SmartPlayer", player_number)
     def choose_move(self, board):
         #board array 
         move = (1,1)
