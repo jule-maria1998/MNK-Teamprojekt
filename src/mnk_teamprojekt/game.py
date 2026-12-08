@@ -10,6 +10,8 @@ class Game:
         self.board = Board(n, m, k)
     
     def start(self):
+        print(f"Die Spieler {self.player1.name} und {self.player2.name} sind bereit!")
+        print("Das Spiel startet jetzt:")
         self.board.display()
         self.game_loop()
     

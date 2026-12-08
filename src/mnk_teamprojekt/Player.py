@@ -2,6 +2,7 @@ import Board
 import Game
 
 class Player:
+    converion_char_to_num = {"a":0,"b":1,"c":2,"d":3,"e":4,"f":5,"g":6,"h":7,"i":8,"j":9,"k":10}
     def __init__(self, name):
         self.name = name
         self.player_number = None
@@ -9,12 +10,20 @@ class Player:
     @staticmethod          
     def char_to_tuple(move):
         try:
-            converion_char_to_num = {"a":0,"b":1,"c":2,"d":3,"e":4,"f":5,"g":6,"h":7,"i":8,"j":9,"k":10}
-            return int(move[1])-1,converion_char_to_num[move[0]]
+            return int(move[1])-1,Player.converion_char_to_num[move[0]]
         except KeyError:
                 print("Du hrsn nimm ne vernümpftige number")
-
-    
+                return 11,11
+                
+    @staticmethod
+    def isvalid(move, b: Board):
+        if not isinstance(move[0], int):
+            return False
+        if move[0] > b.array.shape[0]-1 or move[1] > b.array.shape[1]-1:
+            return False
+        return True
+        
+        
     def choose_move(self, move):
         print(f"{self.player_number}:{self.name}, dein Schritt ist{move}")
         return move
@@ -30,12 +39,14 @@ class HumanPlayer(Player):
         super().__init__(name_input)
     def choose_move(self, board: Board):
         move = input("Wohin willst du gehen?>>")
-        move_tuple = Player.char_to_tuple(move)
-        if board.array[move_tuple] == 0:
-            return super().choose_move(move_tuple)
-        else:
-            self.choose_move(board)
         
+        move_tuple = Player.char_to_tuple(move)
+        if  Player.isvalid(move_tuple, board):
+            if board.array[move_tuple] == 0:
+                return super().choose_move(move_tuple)
+        else:
+            print("Du Bassi")
+            return self.choose_move(board)
         
         
 import random

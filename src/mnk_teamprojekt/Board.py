@@ -35,8 +35,6 @@ class Board():
                 print(symbole_for_wert[cell], end=" ")
             print()
 
-    
-
     def winner(self):
         pass
 
