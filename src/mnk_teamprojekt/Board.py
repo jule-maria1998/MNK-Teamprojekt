@@ -1,4 +1,5 @@
 import numpy as np
+import Player
 
 class Board():
 
@@ -9,10 +10,10 @@ class Board():
         self.array = np.zeros((n, m), dtype=int)
         
 
-    def place(self, row, col, player_number):
-        if self.array[row, col] != 0:
+    def place(self, player: Player, move):
+        if self.array[move] != 0:
             raise ValueError("The field is already occupied")
-        self.array[row, col] = player_number
+        self.array[move] = player.player_number
 
     def display(self):
         symbole_for_wert = {0: ".", 1: "X", 2: "O"}

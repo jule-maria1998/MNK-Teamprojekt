@@ -10,16 +10,19 @@ class Game:
         self.board = Board(n, m, k)
     
     def start(self):
+        self.board.display()
         self.game_loop()
     
     def game_loop(self):
         winner = None
         while winner == None:
             self.board.place(self.player1, self.player1.choose_move(self.board))
+            self.board.display()
             winner = self.board.winner()
             if winner != None:
                 break
             self.board.place(self.player2, self.player2.choose_move(self.board))
+            self.board.display()
             winner = self.board.winner()
         print("-" * 25)
         print("Das Spiel ist vorbei!")

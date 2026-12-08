@@ -8,8 +8,11 @@ class Player:
 
     @staticmethod          
     def char_to_tuple(move):
-        converion_char_to_num = {"a":0,"b":1,"c":2,"d":3,"e":4,"f":5,"g":6,"h":7,"i":8,"j":9,"k":10}
-        return converion_char_to_num[move[0]],int(move[1])-1
+        try:
+            converion_char_to_num = {"a":0,"b":1,"c":2,"d":3,"e":4,"f":5,"g":6,"h":7,"i":8,"j":9,"k":10}
+            return int(move[1])-1,converion_char_to_num[move[0]]
+        except KeyError:
+                print("Du hrsn nimm ne vernümpftige number")
 
     
     def choose_move(self, move):
