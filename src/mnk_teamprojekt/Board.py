@@ -11,7 +11,7 @@ class Board():
         
 
     def place(self, player: Player, move):
-        if self.array[(move)] != 0:
+        if self.array[tuple(move)] != 0:
             raise ValueError("The field is already occupied")
         self.array[move] = player.player_number
 
