@@ -4,20 +4,25 @@ from Board import *
 class Game:
     def __init__(self, player1: Player, player2: Player, n: int, m: int, k: int):
         self.player1 = player1
+        self.player1.set_playerNr(1)
         self.player2 = player2
+        self.player2.set_playerNr(2)
         self.board = Board(n, m, k)
     
     def start(self):
+        self.board.display()
         self.game_loop()
     
     def game_loop(self):
         winner = None
         while winner == None:
             self.board.place(self.player1, self.player1.choose_move(self.board))
+            self.board.display()
             winner = self.board.winner()
             if winner != None:
                 break
             self.board.place(self.player2, self.player2.choose_move(self.board))
+            self.board.display()
             winner = self.board.winner()
         print("-" * 25)
         print("Das Spiel ist vorbei!")
