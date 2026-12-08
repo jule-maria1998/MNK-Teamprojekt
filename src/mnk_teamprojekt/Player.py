@@ -1,9 +1,10 @@
 import Board
+import Game
 
 class Player:
-    def __init__(self, name, player_number):
+    def __init__(self, name):
         self.name = name
-        self.player_number = player_number
+        self.player_number = None
 
     @staticmethod          
     def char_to_tuple(move):
@@ -12,9 +13,11 @@ class Player:
 
     
     def choose_move(self, move):
-        #check if move possible
-        print("Dein Schritt ist", move)
+        print(f"{self.name}, dein Schritt ist{move}")
         return move
+
+    def set_playerNr(self, nr):
+        self.player_number = nr
 
 
 class HumanPlayer(Player):

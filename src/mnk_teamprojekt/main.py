@@ -2,8 +2,8 @@ from Player import *
 from Board import *
 from game import *
 
-new = HumanPlayer(2)
-new2 = HumanPlayer(1)
+new = HumanPlayer()
+new2 = HumanPlayer()
 
 #b = Board(7, 7, 3)
 #new_board = Board(5,5,3)

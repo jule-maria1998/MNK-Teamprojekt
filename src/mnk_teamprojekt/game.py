@@ -4,7 +4,9 @@ from Board import *
 class Game:
     def __init__(self, player1: Player, player2: Player, n: int, m: int, k: int):
         self.player1 = player1
+        self.player1.set_playerNr(1)
         self.player2 = player2
+        self.player2.set_playerNr(2)
         self.board = Board(n, m, k)
     
     def start(self):
