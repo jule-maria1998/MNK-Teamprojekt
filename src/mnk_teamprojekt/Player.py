@@ -7,7 +7,7 @@ class Player:
         self.name = name
         self.player_number = None
 
-    @staticmethod          
+    @staticmethod
     def char_to_tuple(move):
         try:
             return int(move[1])-1,Player.converion_char_to_num[move[0]]
@@ -54,19 +54,19 @@ class RandomPlayer(Player):
     def __init__(self):
             super().__init__("RandomPlayer")
 
-    def choose_move(self):
-        buchstaben = "abcdefghij"
-        spalte = buchstaben[random.randint(0, 9)]
-        zeile = random.randint(1, 10)
-        move = spalte + str(zeile)
-        return move
+    def choose_move(self, board: Board):
+        while True:
+            spalte = random.randint (0, board.m)
+            zeile = random.randint(0, board.n )
+            if board.array[(spalte, zeile)] == 0:
+                return (spalte,zeile)
 
-    
+
 class SmartPlayer(Player):
     def __init__(self):
         super().__init__("SmartPlayer")
     def choose_move(self, board):
-        #board array 
+        #board array
         move = (1,1)
         return super().choose_move(move)
 
