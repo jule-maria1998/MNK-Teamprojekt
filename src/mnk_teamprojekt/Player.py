@@ -13,8 +13,14 @@ class Player:
             return int(move[1])-1,converion_char_to_num[move[0]]
         except KeyError:
                 print("Du hrsn nimm ne vernümpftige number")
-
-    
+                
+    @staticmethod
+    def isvalid(move, b: Board):
+        if move[0] > b.array.shape[0]-1 or move[1] > b.array.shape[1]-1:
+            return False
+        return True
+        
+        
     def choose_move(self, move):
         print(f"{self.player_number}:{self.name}, dein Schritt ist{move}")
         return move
@@ -31,10 +37,12 @@ class HumanPlayer(Player):
     def choose_move(self, board: Board):
         move = input("Wohin willst du gehen?>>")
         move_tuple = Player.char_to_tuple(move)
-        if board.array[move_tuple] == 0:
-            return super().choose_move(move_tuple)
+        if  Player.isvalid(move_tuple, board):
+            if board.array[move_tuple] == 0:
+                return super().choose_move(move_tuple)
         else:
-            self.choose_move(board)
+            print("Du Bassi")
+            return self.choose_move(board)
         
         
         
