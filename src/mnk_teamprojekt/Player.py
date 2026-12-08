@@ -5,12 +5,12 @@ class Player:
         self.name = name
         self.player_number = player_number
 
-    @staticmethod          
+    @staticmethod
     def char_to_tuple(move):
         converion_char_to_num = {"a":0,"b":1,"c":2,"d":3,"e":4,"f":5,"g":6,"h":7,"i":8,"j":9,"k":10}
         return converion_char_to_num[move[0]],int(move[1])-1
 
-    
+
     def choose_move(self, move):
         #check if move possible
         print("Dein Schritt ist", move)
@@ -28,27 +28,28 @@ class HumanPlayer(Player):
             return super().choose_move(move_tuple)
         else:
             self.choose_move(board)
-        
-        
-        
+
+
+
+
 import random
 class RandomPlayer(Player):
-    def __init__(self, player_number):
-            super().__init__("RandomPlayer", player_number)
+    def __init__(self):
+            super().__init__("RandomPlayer")
 
-    def choose_move(self):
-        buchstaben = "abcdefghij"
-        spalte = buchstaben[random.randint(0, 9)]
-        zeile = random.randint(1, 10)
-        move = spalte + str(zeile)
-        return move
+    def choose_move(self, board: Board):
+        while True:
+            spalte = random.randint (0, board.m)
+            zeile = random.randint(0, board.n )
+            if board.array[(spalte, zeile)] == 0:
+                return (spalte,zeile)
 
-    
+
 class SmartPlayer(Player):
     def __init__(self, name, player_number):
         super().__init__(name, player_number)
     def choose_move(self, board):
-        #board array 
+        #board array
         move = (1,1)
         return super().choose_move(move)
 
