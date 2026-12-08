@@ -13,8 +13,9 @@ class Player:
 
     
     def choose_move(self, move):
-        print(f"{self.name}, dein Schritt ist{move}")
+        print(f"{self.player_number}:{self.name}, dein Schritt ist{move}")
         return move
+         
 
     def set_playerNr(self, nr):
         self.player_number = nr
