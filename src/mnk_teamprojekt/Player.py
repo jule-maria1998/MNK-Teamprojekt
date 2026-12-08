@@ -18,9 +18,9 @@ class Player:
 
 
 class HumanPlayer(Player):
-    def __init__(self, player_number):
+    def __init__(self):
         name_input= input("Wie heißt du?>>")
-        super().__init__(name_input,player_number)
+        super().__init__(name_input)
     def choose_move(self, board: Board):
         move = input("Wohin willst du gehen?>>")
         move_tuple = Player.char_to_tuple(move)
@@ -33,8 +33,8 @@ class HumanPlayer(Player):
         
 import random
 class RandomPlayer(Player):
-    def __init__(self, player_number):
-            super().__init__("RandomPlayer", player_number)
+    def __init__(self):
+            super().__init__("RandomPlayer")
 
     def choose_move(self):
         buchstaben = "abcdefghij"
@@ -45,8 +45,8 @@ class RandomPlayer(Player):
 
     
 class SmartPlayer(Player):
-    def __init__(self, name, player_number):
-        super().__init__("SmartPlayer", player_number)
+    def __init__(self):
+        super().__init__("SmartPlayer")
     def choose_move(self, board):
         #board array 
         move = (1,1)
