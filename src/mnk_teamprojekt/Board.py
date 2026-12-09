@@ -1,6 +1,7 @@
 import numpy as np
 import Player
 
+
 class Board():
 
     def __init__(self,m, n ,k): #m:zeilen n: spalten k:wincon
@@ -11,7 +12,7 @@ class Board():
         
 
     def place(self, player: Player, move):
-        if self.array[move] != 0:
+        if self.array[tuple(move)] != 0:
             raise ValueError("The field is already occupied")
         self.array[move] = player.player_number
 
@@ -34,7 +35,32 @@ class Board():
             for cell in self.array[row]:
                 print(symbole_for_wert[cell], end=" ")
             print()
-
+            
     def winner(self):
-        pass
 
+        directions = [
+            (0, 1),    # Horizontal
+            (1, 0),    # Vertikal
+            (1, 1),    # Diagonal rechts
+            (1, -1)    # Diagonal links
+        ]
+
+        for i in range(self.n):
+            for j in range(self.m):
+                player = self.array[i, j]
+
+                if player == 0:
+                    continue
+
+                for di, dj in directions:
+                    end_i = i + (self.k - 1) * di
+                    end_j = j + (self.k - 1) * dj
+
+                    if 0 <= end_i < self.n and 0 <= end_j < self.m:
+                        if all(
+                            self.array[i + x * di, j + x * dj] == player
+                            for x in range(self.k)
+                        ):
+                            return player
+
+        return None
