@@ -33,6 +33,8 @@ class Game:
         print("-" * 25)
         print("Das Spiel ist vorbei!")
         if winner == 1:
-            print(f"Spieler 1 ({self.player1}) hat gewonnen")
+            print(f"Spieler 1 ({type(self.player1)}) hat gewonnen")
+        elif winner == 2:
+            print(f"Spieler 2 ({type(self.player2)}) hat gewonnen")
         else:
-            print(f"Spieler 2 ({self.player2}) hat gewonnen")
+            print("LOL")
