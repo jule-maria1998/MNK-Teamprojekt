@@ -37,9 +37,6 @@ class Board():
             print()
             
     def winner(self):
-        k = self.k
-        board = self.array
-        n, m = self.n, self.m
 
         directions = [
             (0, 1),    # Horizontal
@@ -48,21 +45,21 @@ class Board():
             (1, -1)    # Diagonal links
         ]
 
-        for i in range(n):
-            for j in range(m):
-                player = board[i, j]
+        for i in range(self.n):
+            for j in range(self.m):
+                player = self.array[i, j]
 
                 if player == 0:
                     continue
 
                 for di, dj in directions:
-                    end_i = i + (k - 1) * di
-                    end_j = j + (k - 1) * dj
+                    end_i = i + (self.k - 1) * di
+                    end_j = j + (self.k - 1) * dj
 
-                    if 0 <= end_i < n and 0 <= end_j < m:
+                    if 0 <= end_i < self.n and 0 <= end_j < self.m:
                         if all(
-                            board[i + x * di, j + x * dj] == player
-                            for x in range(k)
+                            self.array[i + x * di, j + x * dj] == player
+                            for x in range(self.k)
                         ):
                             return player
 
