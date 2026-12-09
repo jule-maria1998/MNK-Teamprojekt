@@ -57,8 +57,8 @@ class RandomPlayer(Player):
 
     def choose_move(self, board: Board):
         while True:
-            spalte = random.randint (0, board.m)
-            zeile = random.randint(0, board.n )
+            spalte = random.randint (0, board.m -1)
+            zeile = random.randint(0, board.n -1)
             if board.array[(spalte, zeile)] == 0:
                 return (spalte,zeile)
 

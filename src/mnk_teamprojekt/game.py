@@ -18,12 +18,16 @@ class Game:
     def game_loop(self):
         winner = None
         while winner == None:
-            self.board.place(self.player1, self.player1.choose_move(self.board))
+            move_tupel =  self.player1.choose_move(self.board)
+            self.board.place(self.player1, move_tupel)
+            print(f"{self.player1.name} hat den Zug {move_tupel} gewählt")
             self.board.display()
             winner = self.board.winner()
             if winner != None:
                 break
-            self.board.place(self.player2, self.player2.choose_move(self.board))
+            move_tupel = self.player2.choose_move(self.board)
+            self.board.place(self.player2, move_tupel)
+            print(f"{self.player2.name} hat den Zug {move_tupel} gewählt")
             self.board.display()
             winner = self.board.winner()
         print("-" * 25)
