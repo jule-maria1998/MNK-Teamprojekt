@@ -2,8 +2,8 @@ from Player import *
 from Board import *
 from Game import *
 
-#new = HumanPlayer()
-#new2 = HumanPlayer()
+new = HumanPlayer()
+new2 = HumanPlayer()
 rand = RandomPlayer()
 rand2 = RandomPlayer()
 smart = SmartPlayer()
@@ -12,8 +12,8 @@ smart = SmartPlayer()
 #new_board = Board(5,5,3)
 # b = Board(7, 7, 3)
 # print(b.array)
-#game = Game(new, new2, 5,5,3)
-game = Game(rand, smart, 5,5,3)
+game = Game(new, new2, 3,3,5)
+# game = Game(rand, smart, 5,5,3)
 game.start()
 #movem = new.choose_move(game.board)
 #game.board.place(new, movem)

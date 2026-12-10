@@ -35,6 +35,11 @@ class Board():
             for cell in self.array[row]:
                 print(symbole_for_wert[cell], end=" ")
             print()
+
+    def has_valid_cells(self):
+        if 0 not in self.array:
+            return False
+        return True
             
     def winner(self):
 

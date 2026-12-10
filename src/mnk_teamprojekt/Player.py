@@ -14,7 +14,7 @@ class Player:
     def char_to_tuple(move):
         try:
             return int(move[1])-1,Player.converion_char_to_num[move[0]]
-        except KeyError:
+        except KeyError, IndexError, ValueError:
                 print("Du hrsn nimm ne vernümpftige number")
                 return 11,11
                 
@@ -22,6 +22,7 @@ class Player:
     def isvalid(move, b: Board):
         if not isinstance(move[0], int):
             return False
+        
         if move[0] > b.array.shape[0]-1 or move[1] > b.array.shape[1]-1:
             return False
         return True
