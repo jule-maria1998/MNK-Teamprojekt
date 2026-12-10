@@ -25,7 +25,7 @@ class Game:
             winner = self.board.winner()
             if winner != None:
                 break
-            if not self.board.has_valid_cells():
+            if not self.board.has_valid_cells():        #prüft ob es noch freie Plätze im Game gibt
                 print("Keins Gewinner!")
                 break
             move_tupel = self.player2.choose_move(self.board)

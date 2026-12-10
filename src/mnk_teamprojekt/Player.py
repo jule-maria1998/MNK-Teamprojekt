@@ -2,9 +2,12 @@ import Board
 import Game
 import numpy as np
 import copy
+import time
 
 class Player:
+
     converion_char_to_num = {"a":0,"b":1,"c":2,"d":3,"e":4,"f":5,"g":6,"h":7,"i":8,"j":9,"k":10}
+    
     def __init__(self, name):
         self.name = name
         self.player_number = None
@@ -12,24 +15,19 @@ class Player:
 
     @staticmethod
     def char_to_tuple(move):
-        try:
-            return int(move[1])-1,Player.converion_char_to_num[move[0]]
-        except KeyError, IndexError, ValueError:
-                print("Du hrsn nimm ne vernümpftige number")
-                return 11,11
+        return int(move[1])-1,Player.converion_char_to_num[move[0]]
+         #char to tupel sollte nur einen tupel zurückgeben, der fehler wird jetzt behandelt wo er kein von uns erfundenes tupel benötigt
                 
     @staticmethod
-    def isvalid(move, b: Board):
-        if not isinstance(move[0], int):
-            return False
-        
+    def isvalid_tupel(move, b: Board):
         if move[0] > b.array.shape[0]-1 or move[1] > b.array.shape[1]-1:
+            print("kannst du nicht zählen?")
             return False
         return True
         
         
     def choose_move(self, move):
-        print(f"{self.player_number}:{self.name}, dein Schritt ist{move}")
+        #print(f"{self.player_number}:{self.name}, dein Schritt ist{move}")
         return move
          
 
@@ -42,10 +40,15 @@ class HumanPlayer(Player):
     def __init__(self):
         name_input= input("Wie heißt du?>>")
         super().__init__(name_input)
+
     def choose_move(self, board: Board):
-        move = input("Wohin willst du gehen?>>")
+        move = input(f"{self.name}, wohin willst du gehen?>>")
+        try:
+            move_tuple = Player.char_to_tuple(move)
+        except KeyError, IndexError, ValueError:                #hallo (._.) ich behandel jetzt den fehler
+            print("Du *#%! nimm ne vernümpftige number")
+            return self.choose_move(board)
         
-        move_tuple = Player.char_to_tuple(move)
         if  Player.isvalid(move_tuple, board):
             if board.array[move_tuple] == 0:
                 return super().choose_move(move_tuple)
@@ -61,6 +64,7 @@ class RandomPlayer(Player):
             super().__init__("RandomPlayer")
 
     def choose_move(self, board: Board):
+        time.sleep(3)
         while True:
             spalte = random.randint (0, board.m -1)
             zeile = random.randint(0, board.n -1)
@@ -73,6 +77,7 @@ class SmartPlayer(Player):
         super().__init__("SmartPlayer")
         
     def choose_move(self, board: Board):
+        time.sleep(2)
      # 1. Sofort gewinnen
         for i, j in zip(*np.where(board.array == 0)):
             temp = copy.deepcopy(board)
@@ -80,7 +85,7 @@ class SmartPlayer(Player):
 
             if temp.winner() == self.player_number:
                 return i, j
-
+        time.sleep(2)
         # 2. Gegnerischen Gewinn verhindern
         for i, j in zip(*np.where(board.array == 0)):
             temp = copy.deepcopy(board)

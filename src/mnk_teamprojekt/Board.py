@@ -12,8 +12,7 @@ class Board():
         
 
     def place(self, player: Player, move):
-        if self.array[tuple(move)] != 0:
-            raise ValueError("The field is already occupied")
+                                                # --> brauchen den error gar nicht gar nicht, ist ja im HumanPlayer
         self.array[move] = player.player_number
 
     def display(self):
@@ -36,7 +35,7 @@ class Board():
                 print(symbole_for_wert[cell], end=" ")
             print()
 
-    def has_valid_cells(self):
+    def has_valid_cells(self):      #schaut ob noch 0-en da sind
         if 0 not in self.array:
             return False
         return True
