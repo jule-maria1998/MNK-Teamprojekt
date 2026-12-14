@@ -12,12 +12,18 @@ class Player:
         self.name = name
         self.player_number = None
         self.opponent = None
+        
 
     @staticmethod
     def char_to_tuple(move):
         return int(move[1])-1,Player.converion_char_to_num[move[0]]
          #char to tupel sollte nur einen tupel zurückgeben, der fehler wird jetzt behandelt wo er kein von uns erfundenes tupel benötigt
-                
+    
+    @staticmethod
+    def tupel_to_char(move):
+        return Player.converion_char_to_num.keys([move[0]]), move[1]+1
+
+    
     @staticmethod
     def isvalid_tupel(move, b: Board):
         if move[0] > b.array.shape[0]-1 or move[1] > b.array.shape[1]-1:
@@ -27,7 +33,7 @@ class Player:
         
         
     def choose_move(self, move):
-        #print(f"{self.player_number}:{self.name}, dein Schritt ist{move}")
+        print(f"{self.name} hat den Zug {Player.tupel_to_char(move)} gewählt")
         return move
          
 
@@ -46,14 +52,14 @@ class HumanPlayer(Player):
         try:
             move_tuple = Player.char_to_tuple(move)
         except KeyError, IndexError, ValueError:                #hallo (._.) ich behandel jetzt den fehler
-            print("Du *#%! nimm ne vernümpftige number")
+            print("Gott, HILFE!")
             return self.choose_move(board)
         
-        if  Player.isvalid(move_tuple, board):
+        if  Player.isvalid_tupel(move_tuple, board):
             if board.array[move_tuple] == 0:
                 return super().choose_move(move_tuple)
             else:
-                print("Du Bassi")
+                print("Kannst du nicht läisen?")
                 return self.choose_move(board)
         return self.choose_move(board)
         
@@ -64,12 +70,12 @@ class RandomPlayer(Player):
             super().__init__("RandomPlayer")
 
     def choose_move(self, board: Board):
-        time.sleep(3)
+        time.sleep(1)
         while True:
             spalte = random.randint (0, board.m -1)
             zeile = random.randint(0, board.n -1)
             if board.array[(spalte, zeile)] == 0:
-                return (spalte,zeile)
+                return super().choose_move(zip(spalte,zeile))
 
 
 class SmartPlayer(Player):
@@ -77,28 +83,29 @@ class SmartPlayer(Player):
         super().__init__("SmartPlayer")
         
     def choose_move(self, board: Board):
-        time.sleep(2)
+        time.sleep(1)
      # 1. Sofort gewinnen
         for i, j in zip(*np.where(board.array == 0)):
             temp = copy.deepcopy(board)
             temp.array[i, j] = self.player_number
 
             if temp.winner() == self.player_number:
-                return i, j
-        time.sleep(2)
-        # 2. Gegnerischen Gewinn verhindern
-        for i, j in zip(*np.where(board.array == 0)):
+                return super().choose_move((int(i), int(j)))
+        time.sleep(1)
+        # 2. Gegnerischen Gewinn verhindern, durch das prüfen, ob der gegnerische Spieler mit dem nächsten Zug gewinnen könnte
+        for i, j in zip(*np.where(board.array == 0)): # i, j gibt durch das * np..... 2 gleich lange listen mit den x und y- koordinaten zurück, welche dann durch zip zu allen möglichen tupeln zusammengefügt werden
             temp = copy.deepcopy(board)
             temp.array[i, j] = self.opponent
 
             if temp.winner() == self.opponent:
-                return i, j
+                return super().choose_move((int(i), int(j)))
 
         # 3. Zufälliges freies Feld
-        empty = list(zip(*np.where(board.array == 0)))
+        empty = list(zip(*np.where(board.array == 0))) # der * steht für "gib mir aaaalles was du hast"  
 
         if empty:
-            return random.choice(empty)
+            x= random.choice(empty)
+            return super().choose_move((int(x[0]), int(x[1])))
 
         return None
 
@@ -108,3 +115,5 @@ class SmartPlayer(Player):
     
     
 #gewinncondition mit faltung herausfinden
+
+
