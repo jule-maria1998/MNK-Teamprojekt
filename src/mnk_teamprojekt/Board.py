@@ -8,7 +8,7 @@ class Board():
         self.m = m
         self.n = n
         self.k = k
-        self.array = np.zeros((n, m), dtype=int)
+        self.array = np.zeros((m, n), dtype=int)
         
 
     def place(self, player: Player, move):
@@ -49,8 +49,8 @@ class Board():
             (1, -1)    # Diagonal links
         ]
 
-        for i in range(self.n):
-            for j in range(self.m):
+        for i in range(self.m):
+            for j in range(self.n):
                 player = self.array[i, j]
 
                 if player == 0:
@@ -60,7 +60,7 @@ class Board():
                     end_i = i + (self.k - 1) * di
                     end_j = j + (self.k - 1) * dj
 
-                    if 0 <= end_i < self.n and 0 <= end_j < self.m:
+                    if 0 <= end_i < self.m and 0 <= end_j < self.n:
                         if all(
                             self.array[i + x * di, j + x * dj] == player
                             for x in range(self.k)

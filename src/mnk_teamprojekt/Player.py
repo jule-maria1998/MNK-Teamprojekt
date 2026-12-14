@@ -106,8 +106,8 @@ class SmartPlayer(Player):
         empty = list(zip(*np.where(board.array == 0))) # der * steht für "gib mir aaaalles was du hast"  
 
         if empty:
-            x= random.choice(empty)
-            return super().choose_move((int(x[0]), int(x[1])))
+            type_tupel= random.choice(empty)
+            return super().choose_move((int(type_tupel[0]), int(type_tupel[1])))
 
         return None
 
