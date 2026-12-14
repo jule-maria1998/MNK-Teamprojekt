@@ -6,7 +6,7 @@ import time
 
 class Player:
 
-    converion_char_to_num = {"a":0,"b":1,"c":2,"d":3,"e":4,"f":5,"g":6,"h":7,"i":8,"j":9,"k":10}
+    conversion_char_to_num = {"a":0,"b":1,"c":2,"d":3,"e":4,"f":5,"g":6,"h":7,"i":8,"j":9,"k":10}
     
     def __init__(self, name):
         self.name = name
@@ -16,12 +16,14 @@ class Player:
 
     @staticmethod
     def char_to_tuple(move):
-        return int(move[1])-1,Player.converion_char_to_num[move[0]]
+        return int(move[1])-1,Player.conversion_char_to_num[move[0]]
          #char to tupel sollte nur einen tupel zurückgeben, der fehler wird jetzt behandelt wo er kein von uns erfundenes tupel benötigt
     
     @staticmethod
     def tupel_to_char(move):
-        return Player.converion_char_to_num.keys([move[0]]), move[1]+1
+        for k, v in Player.conversion_char_to_num.items():
+            if v == move[1]:
+                return k + str(move[1]+1)
 
     
     @staticmethod
@@ -75,7 +77,7 @@ class RandomPlayer(Player):
             spalte = random.randint (0, board.m -1)
             zeile = random.randint(0, board.n -1)
             if board.array[(spalte, zeile)] == 0:
-                return super().choose_move(zip(spalte,zeile))
+                return super().choose_move((spalte,zeile))
 
 
 class SmartPlayer(Player):
