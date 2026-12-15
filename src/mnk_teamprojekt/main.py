@@ -1,6 +1,6 @@
-from Player import *
-from Board import *
-from Game import *
+from mnk_teamprojekt import Player, HumanPlayer, SmartPlayer, RandomPlayer
+from mnk_teamprojekt import Board
+from mnk_teamprojekt import Game
 
 #new = HumanPlayer()
 #new2 = HumanPlayer()
