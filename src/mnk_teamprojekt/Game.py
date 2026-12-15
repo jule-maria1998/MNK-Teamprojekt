@@ -20,21 +20,24 @@ class Game:
         while winner == None:
             move_tupel =  self.player1.choose_move(self.board)
             self.board.place(self.player1, move_tupel)
-            print(f"{self.player1.name} hat den Zug {move_tupel} gewählt")
+            #print(f"{self.player1.name} hat den Zug {Player.tupel_to_char(move_tupel)} gewählt")
             self.board.display()
             winner = self.board.winner()
             if winner != None:
                 break
+            if not self.board.has_valid_cells():        #prüft ob es noch freie Plätze im Game gibt
+                print("Keins Gewinner!")
+                break
             move_tupel = self.player2.choose_move(self.board)
             self.board.place(self.player2, move_tupel)
-            print(f"{self.player2.name} hat den Zug {move_tupel} gewählt")
+           # print(f"{self.player2.name} hat den Zug {Player.tupel_to_char(move_tupel)} gewählt")
             self.board.display()
             winner = self.board.winner()
         print("-" * 25)
         print("Das Spiel ist vorbei!")
         if winner == 1:
-            print(f"Spieler 1 ({type(self.player1)}) hat gewonnen")
+            print(f"Spieler 1 ({self.player1.name}) hat gewonnen")
         elif winner == 2:
-            print(f"Spieler 2 ({type(self.player2)}) hat gewonnen")
+            print(f"Spieler 2 ({self.player2.name}) hat gewonnen")
         else:
             print("LOL")

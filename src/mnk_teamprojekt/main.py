@@ -2,7 +2,7 @@ from mnk_teamprojekt import Player, HumanPlayer, SmartPlayer, RandomPlayer
 from mnk_teamprojekt import Board
 from mnk_teamprojekt import Game
 
-#new = HumanPlayer()
+new = HumanPlayer()
 #new2 = HumanPlayer()
 rand = RandomPlayer()
 rand2 = RandomPlayer()
