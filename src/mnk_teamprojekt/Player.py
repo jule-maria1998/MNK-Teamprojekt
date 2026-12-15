@@ -42,16 +42,7 @@ class HumanPlayer(Player):
         name_input= input("Wie heißt du?>>")
         super().__init__(name_input)
     def choose_move(self, board: Board):
-<<<<<<< Updated upstream
         move = input("Wohin willst du gehen?>>")
-=======
-        move = input(f"{self.name}, wohin willst du gehen?>>")
-        try:
-            move_tuple = Player.char_to_tuple(move)
-        except (KeyError, IndexError, ValueError):                #hallo (._.) ich behandel jetzt den fehler
-            print("Gott, HILFE!")
-            return self.choose_move(board)
->>>>>>> Stashed changes
         
         move_tuple = Player.char_to_tuple(move)
         if  Player.isvalid(move_tuple, board):
