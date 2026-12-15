@@ -20,7 +20,7 @@ class Game:
         while winner == None:
             move_tupel =  self.player1.choose_move(self.board)
             self.board.place(self.player1, move_tupel)
-            print(f"{self.player1.name} hat den Zug {move_tupel} gewählt")
+            #print(f"{self.player1.name} hat den Zug {Player.tupel_to_char(move_tupel)} gewählt")
             self.board.display()
             winner = self.board.winner()
             if winner != None:
@@ -30,7 +30,7 @@ class Game:
                 break
             move_tupel = self.player2.choose_move(self.board)
             self.board.place(self.player2, move_tupel)
-            print(f"{self.player2.name} hat den Zug {move_tupel} gewählt")
+           # print(f"{self.player2.name} hat den Zug {Player.tupel_to_char(move_tupel)} gewählt")
             self.board.display()
             winner = self.board.winner()
         print("-" * 25)
