@@ -1,5 +1,5 @@
-import Board
-import Game
+from mnk_teamprojekt import Board
+from mnk_teamprojekt import Game
 import numpy as np
 import copy
 import time

@@ -1,6 +1,6 @@
-from Player import *
-from Board import *
-from Game import *
+from mnk_teamprojekt import Player, HumanPlayer, SmartPlayer, RandomPlayer
+from mnk_teamprojekt import Board
+from mnk_teamprojekt import Game
 
 new = HumanPlayer()
 #new2 = HumanPlayer()
@@ -12,8 +12,8 @@ smart = SmartPlayer()
 #new_board = Board(5,5,3)
 # b = Board(7, 7, 3)
 # print(b.array)
-game = Game(new,rand ,7,5,5)
-# game = Game(rand, smart, 5,5,3)
+#game = Game(new, new2, 5,5,3)
+game = Game(rand, smart, 8,8,3)
 game.start()
 #movem = new.choose_move(game.board)
 #game.board.place(new, movem)
