@@ -38,4 +38,6 @@ def test_isvalid_tupel():
     assert Player.Player.isvalid_tupel((6,0), b) == False
     assert Player.Player.isvalid_tupel((0,6), b) == False
     assert Player.Player.isvalid_tupel((1,0), b) == True
-    assert Player.Player.isvalid_tupel((0,5), b) == True
+    assert Player.Player.isvalid_tupel((0,4), b) == True
+    a = Board.Board(10,10,1)
+    assert Player.Player.isvalid_tupel((9,9), a) == True
