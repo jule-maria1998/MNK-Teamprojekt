@@ -18,6 +18,7 @@ class Game:
     def game_loop(self):
         winner = None
         while winner == None:
+            
             move_tupel =  self.player1.choose_move(self.board)
             self.board.place(self.player1, move_tupel)
             #print(f"{self.player1.name} hat den Zug {Player.tupel_to_char(move_tupel)} gewählt")

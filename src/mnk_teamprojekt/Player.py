@@ -26,7 +26,6 @@ class Player:
             if v == move[1]:
                 return k + str(move[0]+1)
 
-    
     @staticmethod
     def isvalid_tupel(move, b: Board):
         if move[0] > b.array.shape[0]-1 or move[1] > b.array.shape[1]-1:
