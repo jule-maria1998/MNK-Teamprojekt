@@ -23,7 +23,7 @@ class Player:
     def tupel_to_char(move):
         for k, v in Player.conversion_char_to_num.items():
             if v == move[1]:
-                return k + str(move[1]+1)
+                return k + str(move[0]+1)
 
     
     @staticmethod
