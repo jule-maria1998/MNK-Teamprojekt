@@ -1,5 +1,5 @@
-from mnk_teamprojekt import Board
-from mnk_teamprojekt import Game
+from mnk_teamprojekt.Board import *
+from mnk_teamprojekt.Game import *
 import numpy as np
 import copy
 import time
@@ -15,8 +15,9 @@ class Player:
         
 
     @staticmethod
-    def char_to_tuple(move):
-        return int(move[1])-1,Player.conversion_char_to_num[move[0]]
+    def char_to_tuple(move: str):
+        num = int(move[1:])
+        return num-1,Player.conversion_char_to_num[move[0]]
          #char to tupel sollte nur einen tupel zurückgeben, der fehler wird jetzt behandelt wo er kein von uns erfundenes tupel benötigt
     
     @staticmethod

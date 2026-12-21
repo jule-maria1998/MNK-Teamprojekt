@@ -1,5 +1,5 @@
-from mnk_teamprojekt import Player
-from mnk_teamprojekt import Board
+from mnk_teamprojekt.Player import Player
+from mnk_teamprojekt.Board import Board
 
 class Game:
     def __init__(self, player1: Player, player2: Player, n: int, m: int, k: int):

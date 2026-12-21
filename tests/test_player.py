@@ -1,4 +1,4 @@
-from mnk_teamprojekt import Player
+from mnk_teamprojekt import Player, Board
 import pytest
 
 #def test_new_human_player(monkeypatch):
@@ -32,3 +32,10 @@ def test_char_too_tuple(move, expected):
     ("e7", (6, 4)),])
 def test_tupel_to_char(characters, move):
     assert Player.Player.tupel_to_char(move) == characters
+    
+def test_isvalid_tupel():
+    b = Board.Board(5,5,3)
+    assert Player.Player.isvalid_tupel((6,0), b) == False
+    assert Player.Player.isvalid_tupel((0,6), b) == False
+    assert Player.Player.isvalid_tupel((1,0), b) == True
+    assert Player.Player.isvalid_tupel((0,5), b) == True
