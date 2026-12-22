@@ -69,15 +69,15 @@ class Board():
 
     #     return None
     def gewinnsumme_pruefen(self,pruefausschnitt, win):
-        gewinnsumme = np.sum(pruefausschnitt*win)
+        pruefausschnitt_convertiert = np.where(pruefausschnitt==0, -self.k+1, pruefausschnitt  )
+        gewinnsumme = np.sum(pruefausschnitt_convertiert*win)
         if gewinnsumme == self.k:
-            return self.player1_number
+            return 1
         if gewinnsumme == self.k*2:
-            return self.player2_number
+            return 2
 
-    def winner(self, b: Board):
+    def winner(self):
 
-        symbolwert = {"X": 1, "O": 2, ".": -self.k+1 }
         win_maske_horizontal= np.array([[1]*self.k])
         win_maske_vertikal= np.array([[1]]* self.k)
         win_maske_dirgonal_re= np.diag([1]*self.k)   #np funtkion die ein digronales np.array aufstellt
@@ -89,21 +89,21 @@ class Board():
             if win.shape[0] < win.shape[1]:         #bei waagerecht ist die shape (1, k)
                 for anzahl_maskenhorizontal in range(self.n - self.k +1):
                     for anzahl_maskenvertikal in range(self.m):
-                        pruefausschnitt = b.array[anzahl_maskenvertikal,anzahl_maskenhorizontal: anzahl_maskenhorizontal+ self.k]
+                        pruefausschnitt = self.array[anzahl_maskenvertikal: anzahl_maskenvertikal+1,anzahl_maskenhorizontal: anzahl_maskenhorizontal+ self.k]
                         gewinner = self.gewinnsumme_pruefen(pruefausschnitt, win)
                         if gewinner is not None:
                             return gewinner
             elif win.shape[0] > win.shape[1]:          #bei senkrecht (k, 1)
                 for anzahl_maskenhorizontal in range(self.n ):
                     for anzahl_maskenvertikal in range(self.m- self.k +1):
-                        pruefausschnitt = b.array[anzahl_maskenvertikal: anzahl_maskenvertikal+ self.k,anzahl_maskenhorizontal]
+                        pruefausschnitt = self.array[anzahl_maskenvertikal: anzahl_maskenvertikal+ self.k,anzahl_maskenhorizontal:anzahl_maskenhorizontal+1]
                         gewinner = self.gewinnsumme_pruefen(pruefausschnitt, win)
                         if gewinner is not None:
                             return gewinner
             else:                                   # bei dirgonal (k,k)
                 for anzahl_maskenhorizontal in range(self.n- self.k +1):
                     for anzahl_maskenvertikal in range(self.m- self.k +1):
-                        pruefausschnitt = b.array[anzahl_maskenvertikal: anzahl_maskenvertikal+ self.k,anzahl_maskenhorizontal: anzahl_maskenhorizontal+ self.k]
+                        pruefausschnitt = self.array[anzahl_maskenvertikal: anzahl_maskenvertikal+ self.k,anzahl_maskenhorizontal: anzahl_maskenhorizontal+ self.k]
                         gewinner =self.gewinnsumme_pruefen(pruefausschnitt, win)
                         if gewinner is not None:
                             return gewinner
