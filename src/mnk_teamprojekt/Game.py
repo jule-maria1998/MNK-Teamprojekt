@@ -1,5 +1,5 @@
-from mnk_teamprojekt import Player
-from mnk_teamprojekt import Board
+from mnk_teamprojekt.Player import Player
+from mnk_teamprojekt.Board import Board
 
 class Game:
     def __init__(self, player1: Player, player2: Player, n: int, m: int, k: int):
@@ -18,6 +18,7 @@ class Game:
     def game_loop(self):
         winner = None
         while winner == None:
+            
             move_tupel =  self.player1.choose_move(self.board)
             self.board.place(self.player1, move_tupel)
             #print(f"{self.player1.name} hat den Zug {Player.tupel_to_char(move_tupel)} gewählt")

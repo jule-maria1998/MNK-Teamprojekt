@@ -4,14 +4,14 @@ from mnk_teamprojekt import Player
 
 class Board():
 
-    def __init__(self,m, n ,k): #m:zeilen n: spalten k:wincon
+    def __init__(self,m:int , n: int ,k: int): #m:zeilen n: spalten k:wincon
         self.m = m
         self.n = n
         self.k = k
         self.array = np.zeros((m, n), dtype=int)
         
 
-    def place(self, player: Player, move):
+    def place(self, player: Player, move: tuple):
                                                 # --> brauchen den error gar nicht gar nicht, ist ja im HumanPlayer
         self.array[move] = player.player_number
 

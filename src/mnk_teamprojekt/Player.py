@@ -1,5 +1,5 @@
-from mnk_teamprojekt import Board
-from mnk_teamprojekt import Game
+from mnk_teamprojekt.Board import *
+from mnk_teamprojekt.Game import *
 import numpy as np
 import copy
 import time
@@ -8,24 +8,24 @@ class Player:
 
     conversion_char_to_num = {"a":0,"b":1,"c":2,"d":3,"e":4,"f":5,"g":6,"h":7,"i":8,"j":9,"k":10}
     
-    def __init__(self, name):
+    def __init__(self, name: str):
         self.name = name
         self.player_number = None
         self.opponent = None
         
 
     @staticmethod
-    def char_to_tuple(move):
-        return int(move[1])-1,Player.conversion_char_to_num[move[0]]
+    def char_to_tuple(move: str):
+        num = int(move[1:])
+        return num-1,Player.conversion_char_to_num[move[0]]
          #char to tupel sollte nur einen tupel zurückgeben, der fehler wird jetzt behandelt wo er kein von uns erfundenes tupel benötigt
     
     @staticmethod
-    def tupel_to_char(move):
+    def tupel_to_char(move: tuple):
         for k, v in Player.conversion_char_to_num.items():
             if v == move[1]:
-                return k + str(move[1]+1)
+                return k + str(move[0]+1)
 
-    
     @staticmethod
     def isvalid_tupel(move, b: Board):
         if move[0] > b.array.shape[0]-1 or move[1] > b.array.shape[1]-1:
@@ -34,12 +34,12 @@ class Player:
         return True
         
         
-    def choose_move(self, move):
+    def choose_move(self, move: tuple):
         print(f"{self.name} hat den Zug {Player.tupel_to_char(move)} gewählt")
         return move
          
 
-    def set_playerNr(self, nr):
+    def set_playerNr(self, nr: int):
         self.player_number = nr
         self.opponent = 3 - nr
 
