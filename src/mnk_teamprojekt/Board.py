@@ -39,35 +39,7 @@ class Board():
         if 0 not in self.array:
             return False
         return True
-            
-    # def winner(self):
 
-    #     directions = [
-    #         (0, 1),    # Horizontal
-    #         (1, 0),    # Vertikal
-    #         (1, 1),    # Diagonal rechts
-    #         (1, -1)    # Diagonal links
-    #     ]
-
-    #     for i in range(self.m):
-    #         for j in range(self.n):
-    #             player = self.array[i, j]
-
-    #             if player == 0:
-    #                 continue
-
-    #             for di, dj in directions:
-    #                 end_i = i + (self.k - 1) * di
-    #                 end_j = j + (self.k - 1) * dj
-
-    #                 if 0 <= end_i < self.m and 0 <= end_j < self.n:
-    #                     if all(
-    #                         self.array[i + x * di, j + x * dj] == player
-    #                         for x in range(self.k)
-    #                     ):
-    #                         return player
-
-    #     return None
     def gewinnsumme_pruefen(self,pruefausschnitt, win):
         pruefausschnitt_convertiert = np.where(pruefausschnitt==0, -self.k+1, pruefausschnitt)
         gewinnsumme = np.sum(pruefausschnitt_convertiert*win)
