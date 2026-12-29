@@ -2,12 +2,12 @@ from mnk_teamprojekt.Player import Player
 from mnk_teamprojekt.Board import Board
 
 class Game:
-    def __init__(self, player1: Player, player2: Player, n: int, m: int, k: int):
+    def __init__(self, player1: Player, player2: Player, m: int, n: int, k: int):
         self.player1 = player1
         self.player1.set_playerNr(1)
         self.player2 = player2
         self.player2.set_playerNr(2)
-        self.board = Board(n, m, k)
+        self.board = Board(m, n, k)
     
     def start(self):
         print(f"Die Spieler {self.player1.name} und {self.player2.name} sind bereit!")

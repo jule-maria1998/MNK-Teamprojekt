@@ -16,7 +16,7 @@ class Player:
 
     @staticmethod
     def char_to_tuple(move: str):
-        num = int(move[1:])
+        num = int(move[1:])       
         return num-1,Player.conversion_char_to_num[move[0]]
          #char to tupel sollte nur einen tupel zurückgeben, der fehler wird jetzt behandelt wo er kein von uns erfundenes tupel benötigt
     
@@ -27,7 +27,7 @@ class Player:
                 return k + str(move[0]+1)
 
     @staticmethod
-    def isvalid_tupel(move, b: Board):
+    def isvalid_tupel(move, b: Board):            
         if move[0] > b.array.shape[0]-1 or move[1] > b.array.shape[1]-1:
             print("kannst du nicht zählen?")
             return False
