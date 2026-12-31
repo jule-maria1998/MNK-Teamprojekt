@@ -111,10 +111,16 @@ class SmartPlayer(Player):
             return super().choose_move((int(type_tupel[0]), int(type_tupel[1])))
 
         return None
-
-
-    def lfWinLoss(self):
-        pass
+""" 
+win/block condition: winmasken k-1, ebenfalls gleich über das board slicen, bei einem möglichen block(spieler2)/win(spieler1): 4 oder eine k maske mit 6(gewinn dazwischen)
+                                                                                            block(spieler1)/win(spieler2): 8 oder eine k maske mit 9 
+dann müssen wir nur noch versuchen, dass der smart player seine steine vorteilsmäßig so setzt, dass er schneller zum gewinn kommen kann
+ wir könnten die winmasken auch in einer eingenen funktion einbauen, damit wir diese auch hier weiter nutzen können, da wir ja bei einem mittelblock die gleichen brauchen wie die wincondition hat 
+                                                                                           oder können wir das nur mit k-1 alles machen? vielleicht wenn wir den voherigen slice speichern o.O?
+                                                                                            ist dann aber die frage, ob das immer eindeutig ist, müssen dann auf jeden fall viele fälle abfragen                                                                                          """
+                                                                                                                                                                                                        
+    # def lfWinLoss(self):
+    #     pass
     
     
 #gewinncondition mit faltung herausfinden
